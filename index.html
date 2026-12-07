@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>کلمه باز</title>
+<style>
+:root{--bg:#101827;--panel:#1b2940;--panel2:#243550;--gold:#ffc857;--mint:#52d6a1;--text:#f7f8fc;--muted:#aab8cc;--bad:#ff7185}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(circle at 50% -10%,#344b70 0,#172338 45%,#0d1523 100%);color:var(--text);font-family:Tahoma,"Vazirmatn",sans-serif;display:flex;justify-content:center;padding:22px}
+.app{width:min(100%,520px)}header{text-align:center;margin:10px 0 20px}.logo{display:inline-grid;place-items:center;width:68px;height:68px;border-radius:22px;background:linear-gradient(145deg,#ffe08a,#f3a927);color:#392609;font-size:34px;box-shadow:0 10px 30px #0005}h1{font-size:32px;margin:10px 0 4px;letter-spacing:-1px}.sub{color:var(--muted);font-size:13px}
+.stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px;margin-bottom:14px}.stat,.card{background:linear-gradient(145deg,#22334e,#19273c);border:1px solid #ffffff12;border-radius:18px;box-shadow:0 8px 24px #0002}.stat{padding:12px;text-align:center}.stat small{display:block;color:var(--muted);font-size:11px}.stat b{display:block;font-size:19px;margin-top:5px;color:var(--gold)}
+.card{padding:18px;margin-bottom:13px}.topline{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:13px}.progress{height:7px;background:#0d1727;border-radius:20px;overflow:hidden;margin:12px 0 18px}.bar{height:100%;width:0;background:linear-gradient(90deg,var(--mint),#a1f0c9);transition:.3s}
+.answers{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;min-height:92px;align-content:center}.slot{min-width:52px;height:52px;border-radius:13px;background:#101b2c;border:1px dashed #647792;display:grid;place-items:center;font-size:22px;font-weight:bold}.slot.done{border-style:solid;border-color:#3e9e7b;background:#174b43;color:#c5ffe8}
+.message{height:22px;text-align:center;color:var(--muted);font-size:13px;margin:8px 0 2px}.letters{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;padding:10px 0 4px}.letter{width:62px;height:62px;border:0;border-radius:17px;background:linear-gradient(145deg,#ffe08a,#f4b83e);color:#382708;font: bold 27px Tahoma;box-shadow:0 5px 0 #b87918,0 8px 18px #0003;cursor:pointer;transition:.12s}.letter:active{transform:translateY(4px);box-shadow:0 1px 0 #b87918}.letter.used{opacity:.28;transform:scale(.92);box-shadow:none;cursor:default}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:15px}button{font-family:inherit}.action{border:1px solid #ffffff18;background:#2b3d58;color:var(--text);border-radius:13px;padding:12px;font-size:14px;cursor:pointer}.action.primary{background:linear-gradient(135deg,#45c99a,#25a879);color:#082b20;border:0;font-weight:bold}.action:disabled{opacity:.45;cursor:not-allowed}
+.footer{text-align:center;color:#71829a;font-size:11px;padding:10px}.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#f7f8fc;color:#172338;padding:11px 18px;border-radius:30px;font-size:13px;box-shadow:0 8px 30px #0005;opacity:0;pointer-events:none;transition:.25s;white-space:nowrap}.toast.show{opacity:1}
+.modal{position:fixed;inset:0;background:#07101dcc;display:none;align-items:center;justify-content:center;padding:20px}.modal.show{display:flex}.modalbox{width:min(100%,400px);background:#1b2940;border:1px solid #ffffff22;border-radius:22px;padding:22px;text-align:center}.modalbox h2{margin-top:0}.levelgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}.levelbtn{padding:12px 0;border-radius:11px;border:1px solid #ffffff18;background:#2b3d58;color:white;cursor:pointer}.levelbtn.lock{opacity:.35}.close{margin-top:15px;width:100%}
+@media(max-width:380px){.letter{width:55px;height:55px}.slot{min-width:44px;height:48px}}
+</style>
+</head>
+<body>
+<main class="app">
+<header><div class="logo">ب</div><h1>کلمه باز</h1><div class="sub">حروف را کنار هم بچین، کلمه‌ها را پیدا کن!</div></header>
+<section class="stats">
+ <div class="stat"><small>مرحله</small><b id="levelNum">۱</b></div>
+ <div class="stat"><small>سکه‌ها</small><b>🪙 <span id="coins">۳۰</span></b></div>
+ <div class="stat"><small>رکورد</small><b id="record">۱</b></div>
+</section>
+<section class="card">
+ <div class="topline"><span id="levelTitle">مرحله ۱</span><span id="progressText">۰ از ۳ کلمه</span></div>
+ <div class="progress"><div class="bar" id="bar"></div></div>
+ <div class="answers" id="answers"></div>
+ <div class="message" id="message">یک کلمه بساز و ثبت کن ✨</div>
+ <div class="letters" id="letters"></div>
+ <div class="actions">
+  <button class="action" id="clearBtn">پاک کردن</button>
+  <button class="action primary" id="submitBtn">ثبت کلمه ✓</button>
+  <button class="action" id="hintBtn">💡 راهنمایی (۱۰ سکه)</button>
+  <button class="action" id="levelsBtn">🗺️ انتخاب مرحله</button>
+ </div>
+</section>
+<div class="footer">پیشرفتت روی همین دستگاه ذخیره می‌شود • کلمه باز</div>
+</main>
+<div class="toast" id="toast"></div>
+<div class="modal" id="modal"><div class="modalbox"><h2>🗺️ مراحل بازی</h2><p class="sub">مرحله‌های بازشده را انتخاب کن</p><div class="levelgrid" id="levelGrid"></div><button class="action close" id="closeModal">بستن</button></div></div>
+<script>
+const levels=[
+ {letters:"سلام",words:["سلام","سال","مال"]},
+ {letters:"کتاب",words:["کتاب","تاب","بات"]},
+ {letters:"باران",words:["باران","آبان","بار","ران"]},
+ {letters:"دوست",words:["دوست","دود","تود"]},
+ {letters:"بهار",words:["بهار","راه","بار"]},
+ {letters:"مدرسه",words:["مدرسه","درس","مرد","سرد"]},
+ {letters:"پرواز",words:["پرواز","روز","راز","زور"]},
+ {letters:"دریا",words:["دریا","یار","دار","ریا"]},
+ {letters:"ستاره",words:["ستاره","ساره","تار","راست"]},
+ {letters:"خاطره",words:["خاطره","خطر","خیره","تره"]}
+];
+const fa=n=>String(n).replace(/\d/g,d=>"۰۱۲۳۴۵۶۷۸۹"[d]);
+let state=JSON.parse(localStorage.getItem("kalamebaz")||'{"level":0,"coins":30,"unlocked":0,"found":[]}');
+let selected=[],current=null;
+const $=id=>document.getElementById(id);
+function save(){localStorage.setItem("kalamebaz",JSON.stringify(state))}
+function toast(t){$("toast").textContent=t;$("toast").classList.add("show");setTimeout(()=>$("toast").classList.remove("show"),1700)}
+function render(){
+ current=levels[state.level];$("levelNum").textContent=fa(state.level+1);$("levelTitle").textContent="مرحله "+fa(state.level+1);
+ $("coins").textContent=fa(state.coins);$("record").textContent=fa(state.unlocked+1);
+ let found=state.found[state.level]||[];
+ $("progressText").textContent=fa(found.length)+" از "+fa(current.words.length)+" کلمه";
+ $("bar").style.width=(found.length/current.words.length*100)+"%";
+ $("answers").innerHTML=current.words.map(w=>`<div class="slot ${found.includes(w)?"done":""}">${found.includes(w)?w:"؟".repeat(w.length)}</div>`).join("");
+ $("letters").innerHTML=[...current.letters].map((l,i)=>`<button class="letter ${selected.includes(i)?"used":""}" data-i="${i}" ${selected.includes(i)?"disabled":""}>${l}</button>`).join("");
+ document.querySelectorAll(".letter").forEach(b=>b.onclick=()=>{selected.push(+b.dataset.i);renderLetters()});
+ $("message").textContent=found.length===current.words.length?"مرحله کامل شد! آفرین 🏆":"حروف را انتخاب کن و کلمه را ثبت کن";
+ $("hintBtn").disabled=state.coins<10||found.length===current.words.length;
+ $("submitBtn").disabled=found.length===current.words.length;
+}
+function renderLetters(){
+ $("letters").innerHTML=[...current.letters].map((l,i)=>`<button class="letter ${selected.includes(i)?"used":""}" data-i="${i}" ${selected.includes(i)?"disabled":""}>${l}</button>`).join("");
+ document.querySelectorAll(".letter").forEach(b=>b.onclick=()=>{selected.push(+b.dataset.i);renderLetters()});
+}
+$("clearBtn").onclick=()=>{selected=[];renderLetters()};
+$("submitBtn").onclick=()=>{
+ if(!selected.length)return toast("اول چند حرف انتخاب کن");
+ let word=selected.map(i=>[...current.letters][i]).join("");
+ let found=state.found[state.level]||[];
+ if(!current.words.includes(word))toast("این کلمه در جواب‌ها نیست");
+ else if(found.includes(word))toast("این کلمه را قبلاً پیدا کردی");
+ else{
+  found.push(word);state.found[state.level]=found;state.coins+=5;selected=[];save();render();
+  if(found.length===current.words.length){
+   state.unlocked=Math.max(state.unlocked,Math.min(state.level+1,levels.length-1));save();
+   setTimeout(()=>{if(state.level<levels.length-1){toast("مرحله کامل شد! +۵ سکه 🎉");state.level++;selected=[];save();render()}else toast("همه مرحله‌ها را تمام کردی! 👑")},450);
+  }else toast("آفرین! +۵ سکه 🪙");
+ }
+};
+$("hintBtn").onclick=()=>{
+ let found=state.found[state.level]||[];
+ let target=current.words.find(w=>!found.includes(w));
+ if(!target)return;
+ state.coins-=10;found.push(target);state.found[state.level]=found;save();selected=[];render();toast("یک کلمه آشکار شد: "+target);
+ if(found.length===current.words.length&&state.level<levels.length-1){state.unlocked=Math.max(state.unlocked,state.level+1);setTimeout(()=>{state.level++;save();render()},900)}
+};
+$("levelsBtn").onclick=()=>{
+ $("levelGrid").innerHTML=levels.map((l,i)=>`<button class="levelbtn ${i>state.unlocked?"lock":""}" data-level="${i}" ${i>state.unlocked?"disabled":""}>${fa(i+1)}</button>`).join("");
+ document.querySelectorAll(".levelbtn:not(:disabled)").forEach(b=>b.onclick=()=>{state.level=+b.dataset.level;selected=[];save();render();$("modal").classList.remove("show")});
+ $("modal").classList.add("show");
+};
+$("closeModal").onclick=()=>$("modal").classList.remove("show");
+if(state.level>state.unlocked)state.level=state.unlocked;
+render();
+</script>
+</body></html>
